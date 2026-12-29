@@ -817,7 +817,7 @@
       const shortDay = iso => new Date(iso + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'short' });
       const formatTime = value => { if (!value) return '--:--'; const [h, m] = value.slice(0, 5).split(':').map(Number); const d = new Date(); d.setHours(h, m, 0, 0); return d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }); };
 
-      let selectedDate = todayISO(), editingId = null, tasks = [], db = null, user = null, activeTab = 'today';
+      let selectedDate = todayISO(), editingId = null, tasks = [], db = null, user = null, activeTab = 'today', recoveryMode = false;
       const localKey = 'niyam_tasks_v1';
       const readLocal = () => { try { return JSON.parse(localStorage.getItem(localKey) || '[]') } catch { return [] } };
       const writeLocal = () => localStorage.setItem(localKey, JSON.stringify(tasks));
@@ -914,7 +914,7 @@
         const btn = $('saveNewPasswordBtn'); btn.disabled = true; btn.textContent = 'Saving...';
         try {
           const { error } = await db.auth.updateUser({ password }); $('recoveryStatus').textContent = error ? error.message : 'Password updated successfully.';
-          if (!error) { $('newPassword').value = ''; $('recoveryBox').hidden = true; $('authBox').style.display = 'none'; toast('Password updated') }
+          if (!error) { recoveryMode = false; $('newPassword').value = ''; $('recoveryBox').hidden = true; $('authBox').style.display = 'none'; toast('Password updated') }
         }
         catch (e) { $('recoveryStatus').textContent = e.message || 'Could not update password.' }
         finally { btn.disabled = false; btn.textContent = 'Save password' }
@@ -925,15 +925,21 @@
           const { data, error } = await db.auth.getSession(); if (error) $('authStatus').textContent = error.message; user = data?.session?.user || null;
           db.auth.onAuthStateChange((event, session) => {
             user = session?.user || null;
-            if (event === 'PASSWORD_RECOVERY') { $('authBox').style.display = 'none'; $('recoveryBox').hidden = false; $('recoveryStatus').textContent = 'Enter a new password for your existing Niyam account.' }
-            else if (event === 'SIGNED_IN' || event === 'INITIAL_SESSION') $('recoveryBox').hidden = true;
+            if (event === 'PASSWORD_RECOVERY') {
+              recoveryMode = true;
+              $('recoveryBox').hidden = false;
+              $('recoveryStatus').textContent = 'Enter a new password for your existing Niyam account.';
+            }
+            // Do not hide recoveryBox on INITIAL_SESSION or SIGNED_IN.
+            // Supabase can emit another auth event after PASSWORD_RECOVERY;
+            // the recovery screen must remain visible until the password is saved.
             $('authStatus').textContent = user ? 'Signed in as ' + user.email : 'Sign in to sync your tasks across devices.';
-            if (event !== 'PASSWORD_RECOVERY') $('authBox').style.display = user ? 'none' : 'block';
+            $('authBox').style.display = (user || recoveryMode) ? 'none' : 'block';
             // Run data requests after the auth callback has returned.
             setTimeout(() => loadTasks(), 0);
           });
         }
-        if (user) $('authStatus').textContent = 'Signed in as ' + user.email; $('authBox').style.display = user ? 'none' : 'block'; await loadTasks();
+        if (user) $('authStatus').textContent = 'Signed in as ' + user.email; $('authBox').style.display = (user || recoveryMode) ? 'none' : 'block'; await loadTasks();
         if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(() => { });
       }
       init();
