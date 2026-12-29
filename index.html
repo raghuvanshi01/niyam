@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#F4F1E9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Niyam">
+  <title>Niyam — Make the day yours</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <style>
+    :root {
+      --bg: #F4F1E9;
+      --panel: #FFFDF8;
+      --line: #E3DED2;
+      --text: #292D28;
+      --muted: #85877E;
+      --accent: #A8B89A;
+      --dark: #657C60;
+      --shadow: 0 8px 26px rgba(54, 57, 45, .06);
+      --radius: 21px
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      min-height: 100%;
+      background: var(--bg)
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: -.01em;
+      -webkit-font-smoothing: antialiased
+    }
+
+    button,
+    input,
+    select {
+      font: inherit
+    }
+
+    button {
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    .app {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: calc(18px + env(safe-area-inset-top)) 18px calc(105px + env(safe-area-inset-bottom))
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 27px
+    }
+
+    .brand {
+      display: flex;
+      gap: 11px;
+      align-items: center
+    }
+
+    .mark {
+      width: 39px;
+      height: 39px;
+      border-radius: 14px;
+      background: #DCE4D4;
+      color: #394638;
+      display: grid;
+      place-items: center;
+      font-weight: 850;
+      font-size: 19px
+    }
+
+    .brandname {
+      font-weight: 800;
+      letter-spacing: .06em;
+      font-size: 15px
+    }
+
+    .subbrand {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 3px;
+      letter-spacing: .04em
+    }
+
+    .pill {
+      border: 1px solid #D8DFD2;
+      border-radius: 999px;
+      padding: 8px 11px;
+      color: #63745E;
+      font-size: 11px;
+      background: #EDF1E9;
+      white-space: nowrap
+    }
+
+    .hero {
+      margin: 12px 0 23px
+    }
+
+    .eyebrow {
+      color: #7F9276;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-weight: 750
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 7vw, 43px);
+      line-height: 1.06;
+      margin: 10px 0 8px;
+      letter-spacing: -.055em;
+      font-weight: 760
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5
+    }
+
+    .progress-card {
+      background: linear-gradient(135deg, #EDF1E8, #E7ECE1);
+      border: 1px solid #D9E1D2;
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow)
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px
+    }
+
+    .progress-title {
+      font-size: 13px;
+      color: #53634D;
+      font-weight: 600
+    }
+
+    .progress-num {
+      font-size: 27px;
+      font-weight: 780;
+      letter-spacing: -.04em;
+      color: #354331
+    }
+
+    .progress-text {
+      margin-top: 5px;
+      color: #788572;
+      font-size: 12px
+    }
+
+    .progress-track {
+      height: 7px;
+      background: #D3DCCB;
+      border-radius: 9px;
+      margin: 14px 0 9px;
+      overflow: hidden
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      background: #829875;
+      border-radius: 9px;
+      transition: width .25s
+    }
+
+    .progress-foot {
+      font-size: 11px;
+      color: #788572;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px
+    }
+
+    .auth {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 17px;
+      box-shadow: var(--shadow)
+    }
+
+    .auth-title {
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 9px
+    }
+
+    .authrow {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px
+    }
+
+    .auth input {
+      min-width: 0;
+      flex: 1;
+      width: 100%;
+      background: #F7F5EF;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      color: var(--text);
+      outline: none
+    }
+
+    .auth input:focus,
+    .field input:focus,
+    .field select:focus {
+      border-color: #A8B89A;
+      box-shadow: 0 0 0 3px rgba(168, 184, 154, .18)
+    }
+
+    .auth button {
+      background: #E9EDE5;
+      border: 1px solid #DCE3D6;
+      border-radius: 12px;
+      color: #43513F;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 650;
+      min-height: 42px
+    }
+
+    .auth button:disabled {
+      opacity: .6;
+      cursor: wait
+    }
+
+    .authstatus {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 9px;
+      line-height: 1.45;
+      overflow-wrap: anywhere
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin: 0 0 19px
+    }
+
+    .tab {
+      flex: 1;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      border-radius: 13px;
+      padding: 11px;
+      font-size: 12px;
+      font-weight: 650
+    }
+
+    .tab.active {
+      background: #E8EDE3;
+      border-color: #C9D5C2;
+      color: #5D7556
+    }
+
+    .datebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 23px 0 15px
+    }
+
+    .date-title {
+      font-size: 19px;
+      font-weight: 750;
+      letter-spacing: -.03em
+    }
+
+    .date-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0
+    }
+
+    .iconbtn {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: #596254;
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      font-size: 19px
+    }
+
+    .todaybtn {
+      width: auto;
+      padding: 0 12px;
+      font-size: 12px;
+      font-weight: 650
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 22px 0 12px
+    }
+
+    .section-head h2 {
+      font-size: 12px;
+      color: #656B60;
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      margin: 0;
+      font-weight: 750
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 12px
+    }
+
+    .tasklist {
+      display: flex;
+      flex-direction: column;
+      gap: 9px
+    }
+
+    .task {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 86px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      box-shadow: var(--shadow);
+      min-width: 0
+    }
+
+    .time {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11px;
+      color: #73796F;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.5;
+      min-width: 0
+    }
+
+    .taskmain {
+      min-width: 0
+    }
+
+    .taskname {
+      font-weight: 700;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+      line-height: 1.35
+    }
+
+    .taskmeta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 5px
+    }
+
+    .task.done {
+      opacity: .62
+    }
+
+    .task.done .taskname {
+      text-decoration: line-through
+    }
+
+    .task-actions {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      flex-shrink: 0
+    }
+
+    .check {
+      width: 31px;
+      height: 31px;
+      border-radius: 50%;
+      border: 1.5px solid #AEB8A6;
+      background: #FFFDF8;
+      color: #394638;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      padding: 0
+    }
+
+    .task.done .check {
+      background: #A8B89A;
+      border-color: #A8B89A
+    }
+
+    .mini {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font-size: 19px;
+      padding: 5px;
+      line-height: 1
+    }
+
+    .empty {
+      border: 1px dashed #D2D0C5;
+      border-radius: 17px;
+      padding: 25px 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      background: rgba(255, 253, 248, .65);
+      line-height: 1.5
+    }
+
+    .empty strong {
+      display: block;
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 6px
+    }
+
+    .addbtn {
+      position: fixed;
+      right: max(18px, calc((100vw - 680px)/2));
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      border: 0;
+      border-radius: 999px;
+      background: #657C60;
+      color: #FFFDF8;
+      padding: 15px 20px;
+      font-weight: 750;
+      box-shadow: 0 8px 24px rgba(48, 61, 45, .2);
+      z-index: 5
+    }
+
+    .week {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px
+    }
+
+    .day {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 2px;
+      text-align: center;
+      box-shadow: var(--shadow)
+    }
+
+    .day small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px
+    }
+
+    .day b {
+      display: block;
+      font-size: 13px;
+      margin: 5px 0
+    }
+
+    .dot {
+      width: 5px;
+      height: 5px;
+      background: #829875;
+      border-radius: 50%;
+      margin: auto
+    }
+
+    .dot.none {
+      background: #D8D7CE
+    }
+
+    .footer {
+      margin-top: 28px;
+      color: #96988F;
+      font-size: 11px;
+      text-align: center;
+      padding-bottom: 22px
+    }
+
+    .modalback {
+      position: fixed;
+      inset: 0;
+      background: rgba(37, 40, 34, .42);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 10;
+      padding: 12px
+    }
+
+    .modalback.show {
+      display: flex
+    }
+
+    .modal {
+      width: min(100%, 560px);
+      background: #FFFDF8;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+      max-height: 92vh;
+      overflow: auto;
+      box-shadow: 0 20px 60px rgba(35, 38, 30, .18)
+    }
+
+    .modal h3 {
+      margin: 0 0 17px;
+      font-size: 21px;
+      letter-spacing: -.03em
+    }
+
+    .field {
+      display: block;
+      margin: 13px 0
+    }
+
+    .field span {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .06em;
+      font-weight: 700;
+      margin-bottom: 7px
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #F7F5EF;
+      color: var(--text);
+      border-radius: 12px;
+      padding: 13px 12px;
+      outline: none;
+      min-height: 48px
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 10px
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 9px;
+      margin-top: 18px
+    }
+
+    .primary,
+    .secondary {
+      border-radius: 13px;
+      padding: 14px;
+      border: 0;
+      font-weight: 750;
+      flex: 1;
+      min-width: 0
+    }
+
+    .primary {
+      background: #657C60;
+      color: #FFFDF8
+    }
+
+    .secondary {
+      background: #ECE9E0;
+      color: #454A40
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      background: #E5ECDF;
+      color: #394638;
+      border: 1px solid #D1DDC8;
+      border-radius: 99px;
+      padding: 10px 15px;
+      font-size: 12px;
+      font-weight: 650;
+      display: none;
+      z-index: 20;
+      max-width: calc(100vw - 32px);
+      text-align: center
+    }
+
+    .toast.show {
+      display: block
+    }
+
+    @media(min-width:600px) {
+      .modalback {
+        align-items: center
+      }
+
+      .app {
+        padding-top: 30px
+      }
+    }
+
+    @media(max-width:390px) {
+      .app {
+        padding-left: 14px;
+        padding-right: 14px
+      }
+
+      .task {
+        grid-template-columns: 76px minmax(0, 1fr) auto;
+        gap: 8px;
+        padding: 12px
+      }
+
+      .taskname {
+        font-size: 13px
+      }
+
+      .task-actions {
+        gap: 2px
+      }
+
+      .mini {
+        padding: 3px
+      }
+
+      .check {
+        width: 29px;
+        height: 29px
+      }
+
+      .authrow {
+        flex-wrap: wrap
+      }
+
+      .authrow input {
+        flex-basis: 100%
+      }
+
+      .auth button {
+        flex: 1
+      }
+
+      .addbtn {
+        padding: 14px 18px
+      }
+
+      .date-title {
+        font-size: 17px
+      }
+
+      .iconbtn {
+        width: 35px;
+        height: 35px
+      }
+
+      .todaybtn {
+        width: auto;
+        padding: 0 10px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <div class="mark">N</div>
+        <div>
+          <div class="brandname">NIYAM</div>
+          <div class="subbrand">MAKE THE DAY YOURS</div>
+        </div>
+      </div>
+      <div class="topright"><span class="pill" id="syncPill">Local mode</span><button class="pill" id="signOutBtn" type="button" hidden style="cursor:pointer;margin-left:6px;font-family:inherit">Sign out</button></div>
+    </header>
+    <section class="hero">
+      <div class="eyebrow" id="greeting">YOUR DAY, YOUR PACE</div>
+      <h1 id="heroDate">Make today count.</h1>
+      <p>Plans can move. Your priorities stay.</p>
+    </section>
+    <section class="progress-card">
+      <div class="progress-head">
+        <div>
+          <div class="progress-title">Daily progress</div>
+          <div class="progress-text" id="progressText">No tasks yet. Start with one.</div>
+        </div>
+        <div class="progress-num" id="progressNum">0%</div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-foot"><span id="doneCount">0 completed</span><span id="totalCount">0 planned</span></div>
+    </section>
+
+    <section class="auth" id="authBox">
+      <div id="stepCreds">
+        <div class="auth-title">Sign in to cloud sync</div>
+        <div class="authrow"><input id="email" type="email" placeholder="Your email address" autocomplete="username" inputmode="email"></div>
+        <div class="authrow"><input id="password" type="password" placeholder="Password" autocomplete="current-password"></div>
+        <div class="authrow"><button id="passwordSignInBtn" type="button">Sign in</button></div>
+      </div>
+      <div id="stepEnroll" hidden>
+        <div class="auth-title">Set up your authenticator app</div>
+        <div style="text-align:center;margin-bottom:8px"><img id="qrImg" alt="Authenticator QR code" width="170" height="170" style="background:#fff;border-radius:12px;padding:8px"></div>
+        <div class="authstatus" style="margin:0 0 9px">Scan with an authenticator app or a password manager that supports TOTP. Can't scan? Enter this key manually: <code id="mfaSecret"></code><br>Add it on two devices now so losing one phone doesn't lock you out.</div>
+        <div class="authrow"><input id="enrollCode" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="6-digit code from the app" autocomplete="one-time-code" maxlength="8"></div>
+        <div class="authrow"><button id="enrollVerifyBtn" type="button">Verify &amp; finish</button><button id="enrollCancelBtn" type="button">Cancel</button></div>
+      </div>
+      <div id="stepTotp" hidden>
+        <div class="auth-title">Enter your authenticator code</div>
+        <div class="authrow"><input id="totpCode" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="6-digit code" autocomplete="one-time-code" maxlength="8"></div>
+        <div class="authrow"><button id="totpVerifyBtn" type="button">Verify &amp; sign in</button><button id="totpCancelBtn" type="button">Cancel</button></div>
+      </div>
+      <div class="authstatus" id="authStatus">Sign in to sync your tasks across devices.</div>
+    </section>
+
+    <nav class="tabs"><button class="tab active" data-tab="today">Today</button><button class="tab" data-tab="week">This
+        week</button></nav>
+    <div id="todayView">
+      <div class="datebar">
+        <div>
+          <div class="muted" id="dateSub">DAILY PLAN</div>
+          <div class="date-title" id="dateTitle">Today</div>
+        </div>
+        <div class="date-actions"><button class="iconbtn" id="prevDay" aria-label="Previous day">‹</button><button
+            class="iconbtn todaybtn" id="goToday">Today</button><button class="iconbtn" id="nextDay"
+            aria-label="Next day">›</button></div>
+      </div>
+      <div class="section-head">
+        <h2>Your schedule</h2><span class="muted" id="taskCountLabel">0 tasks</span>
+      </div>
+      <div class="tasklist" id="taskList"></div>
+    </div>
+    <div id="weekView" hidden>
+      <div class="section-head">
+        <h2>Weekly consistency</h2><span class="muted">Last 7 days</span>
+      </div>
+      <div class="week" id="weekGrid"></div>
+      <div class="section-head">
+        <h2>Weekly summary</h2>
+      </div>
+      <div class="progress-card" style="margin-top:0">
+        <div class="progress-head">
+          <div class="progress-title">Tasks completed</div>
+          <div class="progress-num" id="weekPercent">0%</div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="weekFill"></div>
+        </div>
+        <div class="progress-foot"><span id="weekDone">0 completed</span><span id="weekTotal">0 planned</span></div>
+      </div>
+    </div>
+    <div class="footer">Built for consistency, not pressure.</div>
+  </div>
+  <button class="addbtn" id="addTask">＋ Add task</button>
+  <div class="modalback" id="modalBack">
+    <div class="modal">
+      <h3 id="modalTitle">Add a task</h3><label class="field"><span>WHAT DO YOU WANT TO DO?</span><input id="taskName"
+          maxlength="90" placeholder="e.g. DSA practice"></label><label class="field"><span>DATE</span><input
+          id="taskDate" type="date"></label>
+      <div class="grid2"><label class="field"><span>START TIME</span><input id="taskStart" type="time"
+            value="07:00"></label><label class="field"><span>END TIME</span><input id="taskEnd" type="time"
+            value="09:00"></label></div><label class="field"><span>CATEGORY</span><select id="taskCategory">
+          <option>Focus</option>
+          <option>Work</option>
+          <option>Health</option>
+          <option>Personal</option>
+          <option>Break</option>
+        </select></label>
+      <div class="form-actions"><button class="secondary" id="cancelModal">Cancel</button><button class="primary"
+          id="saveTask">Save task</button></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <script>
+    (() => {
+      const $ = id => document.getElementById(id);
+      const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+      const shiftDate = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+      const pretty = iso => new Date(iso + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
+      const shortDay = iso => new Date(iso + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'short' });
+      const formatTime = value => { if (!value) return '--:--'; const [h, m] = value.slice(0, 5).split(':').map(Number); const d = new Date(); d.setHours(h, m, 0, 0); return d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }); };
+
+      let selectedDate = todayISO(), editingId = null, tasks = [], db = null, user = null, activeTab = 'today';
+      const localKey = 'niyam_tasks_v1';
+      const readLocal = () => { try { return JSON.parse(localStorage.getItem(localKey) || '[]') } catch { return [] } };
+      const writeLocal = () => localStorage.setItem(localKey, JSON.stringify(tasks));
+      const configured = window.NIYAM_CONFIG && window.NIYAM_CONFIG.supabaseUrl && window.NIYAM_CONFIG.supabaseAnonKey && !window.NIYAM_CONFIG.supabaseUrl.includes('YOUR_');
+      if (configured && window.supabase) db = window.supabase.createClient(window.NIYAM_CONFIG.supabaseUrl, window.NIYAM_CONFIG.supabaseAnonKey);
+
+      const toast = msg => { $('toast').textContent = msg; $('toast').classList.add('show'); setTimeout(() => $('toast').classList.remove('show'), 2400) };
+      const sortTasks = a => a.sort((x, y) => (x.start_time || '').localeCompare(y.start_time || ''));
+
+      async function loadTasks() {
+        if (db && user) {
+          const { data, error } = await db.from('tasks').select('*').order('task_date').order('start_time');
+          if (error) { toast('Cloud load failed; showing local data'); tasks = readLocal() }
+          else { tasks = data.map(r => ({ ...r, id: r.id, done: r.completed })); writeLocal() }
+        } else tasks = readLocal();
+        render();
+      }
+      async function persist(task, action = 'upsert') {
+        if (db && user) {
+          const payload = { id: task.id, user_id: user.id, title: task.title, task_date: task.task_date, start_time: task.start_time, end_time: task.end_time, category: task.category, completed: task.done };
+          const { error } = action === 'delete' ? await db.from('tasks').delete().eq('id', task.id).eq('user_id', user.id) : await db.from('tasks').upsert(payload);
+          if (error) { toast('Cloud save failed: ' + error.message); return false }
+        }
+        writeLocal(); return true;
+      }
+      function render() {
+        const todays = sortTasks(tasks.filter(t => t.task_date === selectedDate)), done = todays.filter(t => t.done).length, total = todays.length, pct = total ? Math.round(done / total * 100) : 0;
+        $('progressNum').textContent = pct + '%'; $('progressFill').style.width = pct + '%'; $('doneCount').textContent = done + ' completed'; $('totalCount').textContent = total + ' planned';
+        $('progressText').textContent = total ? `${done} of ${total} priorities completed` : 'No tasks yet. Start with one.';
+        $('dateTitle').textContent = selectedDate === todayISO() ? 'Today' : pretty(selectedDate); $('dateSub').textContent = pretty(selectedDate).toUpperCase();
+        $('heroDate').textContent = selectedDate === todayISO() ? 'Make today count.' : pretty(selectedDate) + '.'; $('greeting').textContent = selectedDate === todayISO() ? 'YOUR DAY, YOUR PACE' : 'A PLAN THAT CAN ADAPT';
+        $('taskCountLabel').textContent = total + ' tasks'; $('taskList').innerHTML = '';
+        if (!total) $('taskList').innerHTML = '<div class="empty"><strong>A clear page is a good place to start.</strong>Add a priority and give it a time window.</div>';
+        todays.forEach(t => {
+          const el = document.createElement('div'); el.className = 'task' + (t.done ? ' done' : '');
+          const time = document.createElement('div'); time.className = 'time'; const start = document.createElement('span'), end = document.createElement('span'); start.textContent = formatTime(t.start_time); end.textContent = formatTime(t.end_time); time.append(start, end);
+          const main = document.createElement('div'); main.className = 'taskmain'; const name = document.createElement('div'); name.className = 'taskname'; name.textContent = t.title; const meta = document.createElement('div'); meta.className = 'taskmeta'; meta.textContent = t.category || 'Focus'; main.append(name, meta);
+          const actions = document.createElement('div'); actions.className = 'task-actions'; const edit = document.createElement('button'); edit.className = 'mini'; edit.textContent = '···'; edit.setAttribute('aria-label', 'Edit task'); edit.onclick = () => openModal(t);
+          const check = document.createElement('button'); check.className = 'check'; check.textContent = t.done ? '✓' : ''; check.setAttribute('aria-label', t.done ? 'Mark not done' : 'Mark done');
+          check.onclick = async () => { t.done = !t.done; const ok = await persist(t); if (ok) render(); else t.done = !t.done };
+          actions.append(edit, check); el.append(time, main, actions); $('taskList').append(el);
+        });
+        renderWeek(); $('syncPill').textContent = user ? 'Cloud synced' : (db ? 'Cloud not signed in' : 'Local mode'); $('authBox').style.display = user ? 'none' : 'block';
+      }
+      function renderWeek() {
+        const dates = Array.from({ length: 7 }, (_, i) => shiftDate(todayISO(), i - 6)); let done = 0, total = 0; $('weekGrid').innerHTML = '';
+        dates.forEach(d => { const list = tasks.filter(t => t.task_date === d), c = list.filter(t => t.done).length; done += c; total += list.length; const box = document.createElement('div'); box.className = 'day'; box.innerHTML = `<small>${shortDay(d)}</small><b>${new Date(d + 'T12:00:00').getDate()}</b><div class="dot ${c ? '' : 'none'}"></div>`; box.title = `${c}/${list.length} completed`; box.onclick = () => { selectedDate = d; setTab('today'); render() }; $('weekGrid').append(box) });
+        const p = total ? Math.round(done / total * 100) : 0; $('weekPercent').textContent = p + '%'; $('weekFill').style.width = p + '%'; $('weekDone').textContent = done + ' completed'; $('weekTotal').textContent = total + ' planned';
+      }
+      function setTab(tab) { activeTab = tab; document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab)); $('todayView').hidden = tab !== 'today'; $('weekView').hidden = tab !== 'week'; $('addTask').style.display = tab === 'today' ? 'block' : 'none' }
+      function openModal(task = null) {
+        editingId = task?.id || null; $('modalTitle').textContent = task ? 'Edit task' : 'Add a task'; $('taskName').value = task?.title || ''; $('taskDate').value = task?.task_date || selectedDate;
+        $('taskStart').value = (task?.start_time || '07:00').slice(0, 5); $('taskEnd').value = (task?.end_time || '09:00').slice(0, 5); $('taskCategory').value = task?.category || 'Focus';
+        const old = $('deleteTask'); if (old) old.remove();
+        if (task) { const del = document.createElement('button'); del.id = 'deleteTask'; del.className = 'secondary'; del.textContent = 'Delete'; del.style.marginTop = '10px'; del.style.width = '100%'; del.onclick = async () => { if (confirm('Delete this task?')) { const ok = await persist(task, 'delete'); if (ok) { tasks = tasks.filter(x => x.id !== task.id); closeModal(); render(); toast('Task deleted') } } }; $('modalTitle').after(del) }
+        $('modalBack').classList.add('show'); setTimeout(() => $('taskName').focus(), 100);
+      }
+      function closeModal() { $('modalBack').classList.remove('show'); const d = $('deleteTask'); if (d) d.remove() }
+      $('addTask').onclick = () => openModal(); $('cancelModal').onclick = closeModal; $('modalBack').onclick = e => { if (e.target === $('modalBack')) closeModal() };
+      $('saveTask').onclick = async () => {
+        const title = $('taskName').value.trim(), date = $('taskDate').value, start = $('taskStart').value, end = $('taskEnd').value;
+        if (!title || !date || !start || !end) return toast('Fill in the task and time fields'); if (end <= start) return toast('End time must be after start time');
+        let task = tasks.find(x => x.id === editingId); const isEditing = Boolean(task);
+        if (task) Object.assign(task, { title, task_date: date, start_time: start, end_time: end, category: $('taskCategory').value });
+        else { task = { id: crypto.randomUUID(), title, task_date: date, start_time: start, end_time: end, category: $('taskCategory').value, done: false }; tasks.push(task) }
+        const ok = await persist(task); if (ok) { selectedDate = date; closeModal(); render(); toast(isEditing ? 'Task updated' : 'Task added') } else await loadTasks();
+      };
+      $('prevDay').onclick = () => { selectedDate = shiftDate(selectedDate, -1); render() }; $('nextDay').onclick = () => { selectedDate = shiftDate(selectedDate, 1); render() }; $('goToday').onclick = () => { selectedDate = todayISO(); render() };
+      document.querySelectorAll('.tab').forEach(b => b.onclick = () => setTab(b.dataset.tab));
+
+      // ---- Auth: password, then an authenticator-app (TOTP) code ----
+      // The database only serves tasks to sessions that passed the code step (aal2) - see supabase-mfa.sql.
+      let mfaFactorId = null, mfaStep = null, routing = false;
+      const setStatus = t => { $('authStatus').textContent = t };
+      const jwtAal = session => { try { return JSON.parse(atob(session.access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).aal } catch { return null } };
+      function showStep(step) { $('stepCreds').hidden = step !== 'creds'; $('stepEnroll').hidden = step !== 'enroll'; $('stepTotp').hidden = step !== 'totp' }
+      function busy(btn, label, on) { if (on) { btn.dataset.label = btn.textContent; btn.textContent = label } else btn.textContent = btn.dataset.label || btn.textContent; btn.disabled = on }
+
+      async function applyAuth(session) {
+        if (session && jwtAal(session) === 'aal2') {
+          if (user && user.id === session.user.id) return;   // already loaded (SIGNED_IN also fires on tab focus)
+          user = session.user; mfaStep = null; showStep('creds');
+          setStatus('Signed in as ' + user.email); $('authBox').style.display = 'none'; $('signOutBtn').hidden = false;
+        } else {
+          user = null; $('signOutBtn').hidden = true; if (db) $('authBox').style.display = 'block';
+          if (session) await routeMfa(); else { mfaStep = null; showStep('creds'); setStatus('Sign in to sync your tasks across devices.') }
+        }
+        await loadTasks();
+      }
+      // Password accepted but no code yet: ask for the code, or set up the authenticator the first time.
+      async function routeMfa() {
+        if (mfaStep || routing) return; routing = true;
+        try {
+          const { data, error } = await db.auth.mfa.listFactors();
+          if (error) return setStatus(error.message);
+          const verified = (data.totp || [])[0];
+          if (verified) {
+            mfaFactorId = verified.id; mfaStep = 'totp'; $('totpCode').value = ''; showStep('totp');
+            setStatus('Enter the 6-digit code from your authenticator app.'); setTimeout(() => $('totpCode').focus(), 50);
+          } else await startEnroll(data.all || []);
+        } finally { routing = false }
+      }
+      async function startEnroll(allFactors) {
+        for (const f of allFactors) if (f.status !== 'verified') await db.auth.mfa.unenroll({ factorId: f.id }).catch(() => { });   // drop abandoned attempts
+        const { data, error } = await db.auth.mfa.enroll({ factorType: 'totp', issuer: 'Niyam', friendlyName: 'Niyam ' + Date.now().toString(36) });
+        if (error) { setStatus(error.message); return }
+        mfaFactorId = data.id; mfaStep = 'enroll'; $('enrollCode').value = '';
+        $('qrImg').src = data.totp.qr_code; $('mfaSecret').textContent = data.totp.secret; showStep('enroll');
+        setStatus('Scan the QR code, then type the 6-digit code your app shows.');
+      }
+      async function verifyCode(input, btn) {
+        const code = input.value.replace(/\s+/g, ''); if (!/^\d{6}$/.test(code)) return toast('Enter the 6-digit code');
+        busy(btn, 'Verifying...', true);
+        try {
+          const ch = await db.auth.mfa.challenge({ factorId: mfaFactorId }); if (ch.error) return setStatus(ch.error.message);
+          const v = await db.auth.mfa.verify({ factorId: mfaFactorId, challengeId: ch.data.id, code }); if (v.error) return setStatus(v.error.message);
+          input.value = ''; mfaStep = null;
+          const { data } = await db.auth.getSession(); await applyAuth(data.session);
+        } catch (e) { setStatus(e.message || 'Verification failed.') }
+        finally { busy(btn, '', false) }
+      }
+      $('enrollVerifyBtn').onclick = () => verifyCode($('enrollCode'), $('enrollVerifyBtn'));
+      $('totpVerifyBtn').onclick = () => verifyCode($('totpCode'), $('totpVerifyBtn'));
+      $('enrollCode').addEventListener('keydown', e => { if (e.key === 'Enter') $('enrollVerifyBtn').click() });
+      $('totpCode').addEventListener('keydown', e => { if (e.key === 'Enter') $('totpVerifyBtn').click() });
+      $('password').addEventListener('keydown', e => { if (e.key === 'Enter') $('passwordSignInBtn').click() });
+      const cancelMfa = async () => { await db.auth.signOut({ scope: 'local' }); mfaStep = null; await applyAuth(null) };
+      $('enrollCancelBtn').onclick = cancelMfa; $('totpCancelBtn').onclick = cancelMfa;
+
+      $('passwordSignInBtn').onclick = async () => {
+        if (!db) return toast('Supabase is not configured');
+        const email = $('email').value.trim(), password = $('password').value; if (!email) return toast('Enter your email first'); if (!password) return toast('Enter your password');
+        const btn = $('passwordSignInBtn'); busy(btn, 'Signing in...', true);
+        try {
+          const { data, error } = await db.auth.signInWithPassword({ email, password });
+          if (error) setStatus(error.message); else { $('password').value = ''; await applyAuth(data.session) }
+        } catch (e) { setStatus(e.message || 'Sign-in failed.') }
+        finally { busy(btn, '', false) }
+      };
+      $('signOutBtn').onclick = async () => { await db.auth.signOut(); localStorage.removeItem(localKey); tasks = []; user = null; mfaStep = null; await applyAuth(null) };
+
+      async function init() {
+        if (db) {
+          db.auth.onAuthStateChange((event, session) => {
+            if (event === 'INITIAL_SESSION' || event === 'TOKEN_REFRESHED') return;
+            setTimeout(() => applyAuth(session), 0);   // never await Supabase calls inside this callback
+          });
+          const { data } = await db.auth.getSession(); await applyAuth(data?.session || null);
+        } else await loadTasks();
+
+        if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+          navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});
+        }
+      }
+      init();
+    })();
+  </script>
+</body>
+
+</html>
